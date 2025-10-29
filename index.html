@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PureFrame – Art Marketplace</title>
+
+  <!-- FAVICON FOR ALL DEVICES -->
+  <link rel="icon" type="image/png" sizes="32x32" href="./logo-cultured-kid (1).png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./logo-cultured-kid (1).png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./logo-cultured-kid (1).png">
+  <link rel="shortcut icon" href="./logo-cultured-kid (1).png">
+
+
+  <!-- Bootstrap & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;500&display=swap"
+    rel="stylesheet">
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Lucide Icons (for search, user, cart) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+
+
+
+  <style>
+    :root {
+      --primary: #000;
+      --text-muted: #6c757d;
+      --bg-light: #f8f9fa;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #212529;
+      background: #fff;
+    }
+
+    .font-serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #fff;
+      padding: 0.8rem 2rem;
+      border-bottom: 1px solid #eee;
+    }
+
+    .navbar-brand-img {
+      max-width: 100px;
+
+    }
+
+    .navbar-nav .nav-link {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #000;
+      margin-right: 1.2rem;
+      transition: color 0.3s;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: #555;
+    }
+
+    .navbar-icons i {
+      font-size: 1rem;
+      margin-left: 2.2rem;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .navbar-icons i:hover {
+      color: #555;
+    }
+
+    .logo-img {
+      height: 40px;
+      /* Adjust height as needed */
+      width: auto;
+      /* Keeps correct proportions */
+      object-fit: contain;
+    }
+
+    /* Optional: smaller logo on mobile */
+    @media (max-width: 768px) {
+      .logo-img {
+        height: 32px;
+      }
+    }
+
+    /* Animated Toggler (Hamburger to X) */
+    .navbar-toggler {
+      border: none;
+      background: transparent;
+      outline: none;
+      padding: 4px;
+    }
+
+    .navbar-toggler:focus {
+      box-shadow: none;
+    }
+
+    .toggler-icon {
+      display: block;
+      width: 25px;
+      height: 2px;
+      margin: 6px 0;
+      background-color: #000;
+      transition: all 0.3s ease;
+    }
+
+    /* When active (menu open) → turn into X */
+    .navbar-toggler.active .toggler-icon:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .navbar-toggler.active .toggler-icon:nth-child(2) {
+      opacity: 0;
+    }
+
+    .navbar-toggler.active .toggler-icon:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+
+    /* hero section */
+    #hero {
+      position: relative;
+      width: 100%;
+      height: 500px;
+      overflow: hidden;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      filter: brightness(70%);
+    }
+
+    .carousel-caption {
+      bottom: 20%;
+      text-align: center;
+    }
+
+    .carousel-caption h1,
+    .carousel-caption p {
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+    }
+
+    .btn-light,
+    .btn-outline-light {
+      transition: all 0.3s ease-in-out;
+    }
+
+    .btn-light:hover {
+      background-color: #fff;
+      color: #000;
+    }
+
+    .btn-outline-light:hover {
+      background-color: #fff;
+      color: #000;
+    }
+
+
+
+    /* Section Titles */
+    .section-title {
+      font-size: 1.75rem;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .view-all {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: .875rem;
+    }
+
+    .view-all:hover {
+      color: var(--primary);
+    }
+
+    /* Category Cards */
+    .category-card {
+      cursor: pointer;
+      transition: transform .3s;
+      text-align: center;
+    }
+
+    .category-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .category-card img {
+      width: 100%;
+      border-radius: .75rem;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+    }
+
+    .category-card p {
+      margin-top: .75rem;
+      font-weight: 500;
+    }
+
+    /* Product Cards */
+    .product-card {
+
+      border-radius: .75rem;
+      overflow: hidden;
+      background: #FBF6F4;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+      transition: transform .3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .product-img-wrapper img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 1rem;
+    }
+
+    .product-title {
+      font-weight: 600;
+      font-size: .95rem;
+      margin-bottom: .25rem;
+    }
+
+    .product-artist {
+      color: var(--text-muted);
+      font-size: .85rem;
+    }
+
+    .product-price {
+      font-weight: 700;
+    }
+
+    .product-price-old {
+      text-decoration: line-through;
+      color: var(--text-muted);
+      margin-left: .5rem;
+      font-size: .85rem;
+    }
+
+    .btn-add-cart {
+      background: #000;
+      color: #fff;
+      font-size: .75rem;
+      border: none;
+      padding: .4rem .9rem;
+      border-radius: 4px;
+    }
+
+    .btn-add-cart:hover {
+      background: #333;
+    }
+
+    /* Deals of the Month */
+    .deals-box {
+      background: #fff;
+      border-radius: .75rem;
+      padding: 2rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .05);
+    }
+
+    .countdown {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .countdown-number {
+      width: 70px;
+      height: 70px;
+      background: #f1f1f1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.5rem;
+      border-radius: .5rem;
+    }
+
+    .countdown-label {
+      font-size: .75rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    body {
+      background-color: #faf8f6;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Section titles */
+    .section-title {
+      font-weight: 500;
+      font-size: 1.8rem;
+    }
+
+    .view-all {
+      text-decoration: none;
+      color: #000;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+
+    .view-all:hover {
+      color: #777;
+    }
+
+    /* Product cards */
+    .product-card {
+      background: #fff;
+      border: 1px solid #e6e6e6;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: 0.3s ease;
+      position: relative;
+    }
+
+    .product-card:hover {
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      transform: translateY(-3px);
+    }
+
+    .product-img-wrapper {
+      position: relative;
+    }
+
+    .product-img-wrapper img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+    }
+
+    .sale-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #000;
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 4px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .product-info {
+      padding: 15px;
+    }
+
+    .product-title {
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 2px;
+    }
+
+    .product-artist {
+      font-size: 0.9rem;
+      color: #777;
+      margin-bottom: 8px;
+    }
+
+    .product-price {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .product-price-old {
+      text-decoration: line-through;
+      color: #aaa;
+      font-size: 0.9rem;
+      margin-left: 6px;
+    }
+
+    .rating {
+      color: #ffc107;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
+
+    .btn-add-cart {
+      background: #000;
+      color: #fff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      transition: 0.3s;
+    }
+
+    .btn-add-cart:hover {
+      background: #333;
+    }
+
+    /* Deals Box */
+    .deals-box {
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      background: #fff;
+      padding: 25px 20px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .deals-box h3 {
+      font-size: 1.4rem;
+      font-weight: 500;
+    }
+
+    .deals-box p {
+      color: #777;
+      font-size: 0.9rem;
+    }
+
+    .btn-buy-now {
+      border: 1px solid #000;
+      background: #fff;
+      color: #000;
+      padding: 8px 18px;
+      font-size: 0.9rem;
+      border-radius: 4px;
+      transition: 0.3s;
+    }
+
+    .btn-buy-now:hover {
+      background: #000;
+      color: #fff;
+    }
+
+    /* Countdown Timer */
+    /* Move the countdown section slightly to the right */
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-left: 25px;
+      /* 🔹 shift right — adjust 15–40px as needed */
+    }
+
+    .countdown-number {
+      background: #000;
+      color: #fff;
+      font-weight: bold;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 1.1rem;
+    }
+
+    .countdown-title {
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+
+
+    /* Section styling */
+    .featured-section {
+      background-color: #fff;
+      text-align: center;
+      padding: 80px 0;
+    }
+
+    .featured-section h2 {
+      font-family: 'Georgia', serif;
+      font-weight: 400;
+      font-size: 2rem;
+      margin-bottom: 10px;
+      color: #222;
+    }
+
+    .featured-section p {
+      color: #777;
+      font-size: 1rem;
+      margin-bottom: 50px;
+    }
+
+    /* Image styling */
+    .featured-gallery img {
+      width: 160px;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 6px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .featured-gallery img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Explore text styling */
+    .featured-gallery p {
+      margin-top: 15px;
+      font-size: 0.95rem;
+      color: #555;
+      font-weight: 400;
+    }
+
+    .featured-gallery p:hover {
+      color: #000;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* Trending Artworks */
+    .artwork-section {
+      padding: 60px 0;
+    }
+
+    .art-card {
+      border: none;
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: #fff;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .art-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .art-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .art-card .card-body {
+      padding: 15px 18px;
+    }
+
+    .art-card h5 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .art-card p {
+      font-size: 0.9rem;
+      color: #777;
+      margin-bottom: 5px;
+    }
+
+    .rating {
+      color: #f5b50a;
+      font-size: 0.9rem;
+    }
+
+    .price {
+      font-weight: bold;
+      font-size: 1.1rem;
+      margin-top: 5px;
+    }
+
+    .btn-cart {
+      background-color: #000;
+      color: #fff;
+      width: 100%;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      margin-top: 8px;
+    }
+
+    .btn-cart:hover {
+      background-color: #333;
+    }
+
+    .view-all {
+      text-align: right;
+      font-weight: 500;
+    }
+
+
+    /* Limited Edition */
+    .limited-section {
+      padding: 80px 0;
+    }
+
+    .limited-carousel {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* Fix height to avoid resizing */
+    .limited-carousel .carousel-inner {
+      min-height: 450px;
+      display: flex;
+      align-items: center;
+    }
+
+    .limited-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 50px;
+      flex-wrap: wrap;
+    }
+
+    .limited-item img {
+      width: 350px;
+      max-width: 100%;
+      border-radius: 10px;
+      object-fit: cover;
+      height: 350px;
+    }
+
+    .limited-info {
+      max-width: 400px;
+    }
+
+    .limited-badge {
+      background: #f3f3f3;
+      color: #333;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    .limited-info h2 {
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .limited-info p {
+      color: #666;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+
+    .limited-price {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #000;
+      margin-bottom: 20px;
+    }
+
+    .btn-claim {
+      background: #000;
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      transition: 0.3s;
+    }
+
+    .btn-claim:hover {
+      background: #333;
+    }
+
+    /* Carousel controls */
+    .carousel-control-prev-icon,
+    .carousel-control-next-icon {
+      background-image: none;
+      width: 45px;
+      height: 45px;
+      border: 1px solid #000;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: #000;
+    }
+
+    .carousel-control-prev-icon::after {
+      content: "‹";
+    }
+
+    .carousel-control-next-icon::after {
+      content: "›";
+    }
+
+    /* Indicators */
+    .carousel-indicators {
+      position: bottom;
+      margin-top: 40px;
+      /* space between carousel and indicators */
+      padding: 10px 0;
+      /* extra padding top & bottom */
+      justify-content: center;
+      gap: 10px;
+      /* spacing between each indicator */
+    }
+
+    .carousel-indicators [data-bs-target] {
+      background-color: #000;
+      height: 4px;
+      width: 35px;
+      border-radius: 4px;
+      opacity: 0.3;
+      transition: 0.3s;
+      margin: 0 6px;
+      /* adds horizontal padding between lines */
+    }
+
+    .carousel-indicators .active {
+      opacity: 1;
+    }
+
+    @media (max-width: 768px) {
+      .limited-item {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    /* Newsletter */
+    .newsletter-section {
+      background-color: #111;
+      /* Dark background */
+    }
+
+    .email-input {
+      max-width: 400px;
+      border: none;
+      border-radius: 0;
+      height: 50px;
+      padding: 0 15px;
+    }
+
+    .btn-subscribe {
+      background-color: #666;
+      color: #fff;
+      border: none;
+      border-radius: 0;
+      height: 50px;
+      padding: 0 30px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-subscribe:hover {
+      background-color: #444;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-light);
+      padding: 3rem 0 1.5rem;
+    }
+
+    footer h5 {
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    footer a {
+      color: var(--text-muted);
+      font-size: .875rem;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #000;
+    }
+
+    .social-icon {
+      width: 35px;
+      height: 35px;
+      background: #000;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      margin-right: .5rem;
+    }
+
+    .social-icon:hover {
+      background: #333;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #dee2e6;
+      margin-top: 2rem;
+      padding-top: 1rem;
+      text-align: center;
+      font-size: .85rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg bg-white border-bottom py-2">
+    <div class="container-fluid">
+      <!-- Brand -->
+      <a class="navbar-brand" href="./index.html">
+        <img src="./logo-cultured-kid (1).png" alt="PureFrame Logo" class="logo-img"> PureFrame
+      </a>
+
+      <!-- Mobile Toggle -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-label="Toggle navigation">
+        <span class="toggler-icon"></span>
+        <span class="toggler-icon"></span>
+        <span class="toggler-icon"></span>
+      </button>
+
+
+      <!-- Links + Icons -->
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav align-items-center">
+          <li class="nav-item"><a class="nav-link" href="./page2.html">Paintings</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Drawings</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Sculpture</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Artists</a></li>
+
+          <!-- Icons -->
+          <li class="navbar-icons d-flex align-items-center">
+            <i class="bi bi-search"></i>
+            <i class="bi bi-cart3"></i>
+            <i class="bi bi-person"></i>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- 🎨 Hero Section Carousel (1440x500) -->
+  <section id="hero">
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+      <div class="carousel-inner">
+
+        <!-- Slide 1 -->
+        <div class="carousel-item active">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1440&h=500&fit=crop"
+            class="d-block w-100 hero-img" alt="Abstract Art">
+          <div class="carousel-caption d-flex flex-column justify-content-center align-items-center">
+            <h1 class="fw-bold text-light display-5">Discover the World of Art</h1>
+            <p class="lead text-light">Buy, Sell, and Explore Unique Creations by Talented Artists</p>
+            <a href="#flash-sale" class="btn btn-light rounded-pill px-4 py-2 mt-2">Shop Now</a>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-item">
+          <img src="https://images.pexels.com/photos/1209843/pexels-photo-1209843.jpeg" class="d-block w-100 hero-img"
+            alt="Modern Art">
+          <div class="carousel-caption d-flex flex-column justify-content-center align-items-center">
+            <h1 class="fw-bold text-light display-5">Support Local Artists</h1>
+            <p class="lead text-light">Every purchase empowers independent creators</p>
+            <a href="#categories" class="btn btn-outline-light rounded-pill px-4 py-2 mt-2">Explore More</a>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="carousel-item">
+          <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?w=1440&h=500&fit=crop"
+            class="d-block w-100 hero-img" alt="Digital Painting">
+          <div class="carousel-caption d-flex flex-column justify-content-center align-items-center">
+            <h1 class="fw-bold text-light display-5">Exclusive Art Collections</h1>
+            <p class="lead text-light">Limited-time artworks from global artists</p>
+            <a href="#flash-sale" class="btn btn-light rounded-pill px-4 py-2 mt-2">View Deals</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Carousel Controls -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </section>
+
+
+
+  <!-- Categories -->
+  <section class="py-5">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="section-title mb-0">Shop by Category</h2>
+        <a href="#" class="view-all">View all →</a>
+      </div>
+      <div class="row g-4">
+        <div class="col-6 col-md-3">
+          <div class="category-card"><img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=400"
+              alt="">
+            <p>Paintings</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="category-card"><img
+              src="https://plus.unsplash.com/premium_photo-1674946205706-cef99f9e0483?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8c2N1bHB0dXJlfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=600"
+              alt="">
+            <p>Sculptures</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="category-card"><img
+              src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fHBob3RvZ3JhcGh5fGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=600"
+              alt="">
+            <p>Photography</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="category-card"><img src="https://images.unsplash.com/photo-1634986666676-ec8fd927c23d?w=400"
+              alt="">
+            <p>Digital Art</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flash Sale -->
+  <section class="py-5">
+    <div class="container">
+      <!-- Header -->
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="section-title mb-0">Flash Sale</h2>
+        <a href="#" class="view-all">View All Deals</a>
+      </div>
+
+      <div class="row g-4">
+        <!-- Product 1 -->
+        <div class="col-md-3">
+          <div class="product-card">
+            <div class="product-img-wrapper">
+              <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=400" alt="">
+              <div class="sale-tag">SALE</div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title">Abstract Canvas</h3>
+              <p class="product-artist">Maria Santos</p>
+              <div class="rating">★ ★ ★ ★ ★ <span class="text-muted">4.8</span></div>
+              <div><span class="product-price">$299</span><span class="product-price-old">$399</span></div>
+              <button class="btn btn-add-cart mt-2">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="col-md-3">
+          <div class="product-card">
+            <div class="product-img-wrapper">
+              <img src="https://images.unsplash.com/photo-1577083165633-14ebcdb0f658?w=400" alt="">
+              <div class="sale-tag">SALE</div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title">Modern Sculpture</h3>
+              <p class="product-artist">David Chen</p>
+              <div class="rating">★ ★ ★ ★ ★ <span class="text-muted">4.9</span></div>
+              <div><span class="product-price">$299</span><span class="product-price-old">$399</span></div>
+              <button class="btn btn-add-cart mt-2">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="col-md-3">
+          <div class="product-card">
+            <div class="product-img-wrapper">
+              <img src="https://images.unsplash.com/photo-1580913428706-c311e67898b3?w=400" alt="">
+              <div class="sale-tag">SALE</div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title">Vintage Print</h3>
+              <p class="product-artist">Elena Rodriguez</p>
+              <div class="rating">★ ★ ★ ★ ★ <span class="text-muted">4.7</span></div>
+              <div><span class="product-price">$299</span><span class="product-price-old">$399</span></div>
+              <button class="btn btn-add-cart mt-2">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deals of the Month -->
+        <div class="col-md-3">
+          <div class="text-center">
+            <div>
+              <h3 class="mb-3">Deals Of The Month</h3>
+              <p class="mb-4 px-3">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Scelerisque duis ultrices sollicitudin aliquam
+                sem.
+              </p>
+              <button class="btn btn-buy-now">Buy Now</button>
+            </div>
+
+            <div class="mt-4">
+              <p class="countdown-title">Hurry, Before It’s Too Late!</p>
+              <div class="countdown">
+
+                <div class="countdown-number" id="hours">00</div>
+                <div class="countdown-number" id="mins">00</div>
+                <div class="countdown-number" id="secs">00</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Galleries -->
+  <section class="featured-section">
+    <div class="container">
+      <h2>Featured Galleries</h2>
+      <p>Discover exceptional artworks from our partner galleries and renowned art institutions worldwide</p>
+
+      <div class="row justify-content-center featured-gallery g-4">
+
+        <div class="col-6 col-sm-3 text-center">
+          <img src="https://images.unsplash.com/photo-1659081980286-b4b4039d7e30?auto=format&fit=crop&q=60&w=600"
+            alt="Gallery 1">
+          <p>Explore Now</p>
+        </div>
+
+        <div class="col-6 col-sm-3 text-center">
+          <img src="https://images.unsplash.com/photo-1543487945-139a97f387d5?auto=format&fit=crop&q=60&w=600"
+            alt="Gallery 2">
+          <p>Explore Now</p>
+        </div>
+
+        <div class="col-6 col-sm-3 text-center">
+          <img src="https://plus.unsplash.com/premium_photo-1706152482918-b3fb39dbd4b4?auto=format&fit=crop&q=60&w=600"
+            alt="Gallery 3">
+          <p>Explore Now</p>
+        </div>
+
+        <div class="col-6 col-sm-3 text-center">
+          <img src="https://plus.unsplash.com/premium_photo-1706152482843-e8da9cfef167?auto=format&fit=crop&q=60&w=600"
+            alt="Gallery 4">
+          <p>Explore Now</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <!-- Trending Artworks -->
+  <section class="artwork-section">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="section-title text-start m-0">Trending Artworks</h3>
+        <a href="#" class="view-all text-decoration-none">View All →</a>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-3 col-sm-6">
+          <div class="card art-card">
+            <img src="https://i.pinimg.com/1200x/db/49/a2/db49a210b6600d7f29ece5c388a46710.jpg">
+            <div class="card-body">
+              <h5>Leaf Girl</h5>
+              <p>Thomas Miller</p>
+              <p class="text-muted">Oil on canvas, 2023</p>
+              <div class="rating">⭐ 4.9</div>
+              <div class="price">$450</div>
+              <button class="btn btn-cart">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="card art-card">
+            <img src="https://i.pinimg.com/736x/6c/f3/a8/6cf3a87aebbf7ab0c2ac1f97099f1712.jpg">
+            <div class="card-body">
+              <h5>Illustrate Flower</h5>
+              <p>Sarah Johnson</p>
+              <p class="text-muted">Acrylic on wood, 2023</p>
+              <div class="rating">⭐ 4.6</div>
+              <div class="price">$320</div>
+              <button class="btn btn-cart">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="card art-card">
+            <img src="https://images.pexels.com/photos/962312/pexels-photo-962312.jpeg">
+            <div class="card-body">
+              <h5>Trees</h5>
+              <p>Michael Brown</p>
+              <p class="text-muted">Watercolor, 2023</p>
+              <div class="rating">⭐ 4.8</div>
+              <div class="price">$380</div>
+              <button class="btn btn-cart">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="card art-card">
+            <img src="https://images.pexels.com/photos/206784/pexels-photo-206784.jpeg">
+            <div class="card-body">
+              <h5>Three Monkeys</h5>
+              <p>Lisa Wang</p>
+              <p class="text-muted">Digital art, 2023</p>
+              <div class="rating">⭐ 4.7</div>
+              <div class="price">$290</div>
+              <button class="btn btn-cart">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+  <!-- Limited Edition -->
+  <section class="limited-section">
+    <div id="limitedCarousel" class="carousel slide limited-carousel" data-bs-ride="carousel" data-bs-interval="4000">
+
+      <!-- Indicators -->
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#limitedCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#limitedCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#limitedCarousel" data-bs-slide-to="2"></button>
+      </div>
+
+      <!-- Slides -->
+      <div class="carousel-inner">
+
+        <!-- Slide 1 -->
+        <div class="carousel-item active">
+          <div class="limited-item">
+            <img src="https://images.unsplash.com/photo-1634986666676-ec8fd927c23d?w=800" alt="Digital Art">
+            <div class="limited-info">
+              <p class="limited-badge">LIMITED EDITION</p>
+              <h2>Digital Art</h2>
+              <p>Limited to 50 pieces worldwide. Experience unmatched performance and modern style.</p>
+              <p class="limited-price">₹599 <span class="text-muted">USD</span></p>
+              <button class="btn btn-claim">CLAIM YOURS</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-item">
+          <div class="limited-item">
+            <img
+              src="https://images.unsplash.com/photo-1452457005517-a0dd81caca2a?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mjd8fHdhbGwlMjBhcnR8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=600"
+              alt="Abstract Canvas">
+            <div class="limited-info">
+              <p class="limited-badge">LIMITED EDITION</p>
+              <h2>Abstract Canvas</h2>
+              <p>A vibrant expression of creativity with only 40 hand-painted pieces available worldwide.</p>
+              <p class="limited-price">₹799 <span class="text-muted">USD</span></p>
+              <button class="btn btn-claim">CLAIM YOURS</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="carousel-item">
+          <div class="limited-item">
+            <img src="https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?w=800" alt="Modern Sculpture">
+            <div class="limited-info">
+              <p class="limited-badge">LIMITED EDITION</p>
+              <h2>Modern Sculpture</h2>
+              <p>Elegant handcrafted sculptures, designed for collectors who appreciate timeless design.</p>
+              <p class="limited-price">₹999 <span class="text-muted">USD</span></p>
+              <button class="btn btn-claim">CLAIM YOURS</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#limitedCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#limitedCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+
+    </div>
+  </section>
+  <!-- Newsletter -->
+  <section class="newsletter-section py-5 text-center text-white">
+    <div class="container">
+      <h2 class="mb-3">Stay Updated</h2>
+      <p class="mb-4">
+        Subscribe to our newsletter and be the first to know about new arrivals,
+        exclusive collections, and special offers
+      </p>
+
+      <form class="d-flex justify-content-center align-items-center">
+        <input type="email" class="form-control email-input" placeholder="Enter your email address" />
+        <button type="submit" class="btn btn-subscribe ms-3">Subscribe</button>
+        <!-- 👆 ms-3 adds spacing (Bootstrap margin-start) -->
+      </form>
+    </div>
+  </section>
+
+
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-3 col-md-6 mb-4">
+          <a href="./index.html">
+            <h5 class="font-serif">PureFrame</h5>
+          </a>
+          <p class="small text-muted">Celebrating creativity and connecting collectors with exceptional artists
+            worldwide.</p>
+          <div>
+            <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="bi bi-twitter"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4">
+          <h5>Shop</h5>
+          <ul class="list-unstyled">
+            <li><a href="./page2.html">Paintings</a></li>
+            <li><a href="#">Sculptures</a></li>
+            <li><a href="#">Photography</a></li>
+            <li><a href="#">Digital Art</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4">
+          <h5>Support</h5>
+          <ul class="list-unstyled">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Track Order</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4">
+          <h5>Company</h5>
+          <ul class="list-unstyled">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+          <h5>Legal</h5>
+          <ul class="list-unstyled">
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2024 PureFrame. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Countdown Timer Script -->
+  <script>
+    const countdownDate = new Date("Dec 31, 2025 23:59:59").getTime();
+
+    const timer = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = countdownDate - now;
+
+      // const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((distance % (1000 * 60)) / 1000);
+
+      // document.getElementById("days").textContent = String(days).padStart(2, '0');
+      document.getElementById("hours").textContent = String(hours).padStart(2, '0');
+      document.getElementById("mins").textContent = String(mins).padStart(2, '0');
+      document.getElementById("secs").textContent = String(secs).padStart(2, '0');
+
+      if (distance < 0) {
+        clearInterval(timer);
+        // document.getElementById("days").textContent =
+        document.getElementById("hours").textContent =
+          document.getElementById("mins").textContent =
+          document.getElementById("secs").textContent = "00";
+      }
+    }, 1000);
+  </script>
+  <script>
+    const toggler = document.querySelector('.navbar-toggler');
+    toggler.addEventListener('click', () => {
+      toggler.classList.toggle('active');
+    });
+  </script>
+
+
+</body>
+
+</html>

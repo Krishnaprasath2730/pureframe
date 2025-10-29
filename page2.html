@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- HEAD SECTION -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title> PureFrame| Limited Sale</title>
+
+    <!-- FAVICON FOR BROWSER TAB -->
+    <!-- FAVICON FOR ALL DEVICES -->
+    <link rel="icon" type="image/png" sizes="32x32" href="./logo-cultured-kid (1).png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./logo-cultured-kid (1).png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./logo-cultured-kid (1).png">
+    <link rel="shortcut icon" href="./logo-cultured-kid (1).png">
+
+    <!-- EXTERNAL DEPENDENCIES -->
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- CUSTOM STYLES -->
+    <style>
+        /* CSS VARIABLES */
+        :root {
+            --primary: #000;
+            --text-muted: #6c757d;
+            --bg-light: #f8f9fa;
+        }
+
+        /* BASE STYLES */
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #212529;
+            background: #fff;
+        }
+
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* NAVIGATION STYLES */
+        .navbar {
+            background-color: #fff;
+            padding: 0.8rem 2rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .navbar-nav .nav-link {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #000;
+            margin-right: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #555;
+        }
+
+        .navbar-icons i {
+            font-size: 1rem;
+            margin-left: 2.2rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .navbar-icons i:hover {
+            color: #555;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        /* Optional: smaller logo on mobile */
+        @media (max-width: 768px) {
+            .logo-img {
+                height: 32px;
+            }
+        }
+
+        /* Animated Toggler (Hamburger to X) */
+        .navbar-toggler {
+            border: none;
+            background: transparent;
+            outline: none;
+            padding: 4px;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        .toggler-icon {
+            display: block;
+            width: 25px;
+            height: 2px;
+            margin: 6px 0;
+            background-color: #000;
+            transition: all 0.3s ease;
+        }
+
+        /* When active (menu open) → turn into X */
+        .navbar-toggler.active .toggler-icon:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .navbar-toggler.active .toggler-icon:nth-child(2) {
+            opacity: 0;
+        }
+
+        .navbar-toggler.active .toggler-icon:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* HERO SECTION STYLES */
+        .hero-slide {
+            height: 60vh;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .hero-slide::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-slide>div {
+            position: relative;
+            z-index: 1;
+            color: #fff;
+        }
+
+        /* GALLERY SECTION STYLES */
+        .container-outer {
+            max-width: 1180px;
+            margin: 36px auto;
+        }
+
+        .breadcrumb {
+            color: #6b6b6b;
+        }
+
+        .breadcrumb a {
+            color: #000;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: #ff0000;
+        }
+
+        .breadcrumb .active {
+            color: #000;
+            font-weight: 600;
+        }
+
+        .filters-panel {
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(22, 22, 22, 0.04);
+        }
+
+        .panel-title {
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #222;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        @media (max-width: 1000px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 680px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* PRODUCT CARD STYLES */
+        .card-product {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #fff;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 340px;
+        }
+
+        .card-media {
+            height: 220px;
+            background: linear-gradient(180deg, #ececec, #f8f8f8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .badge-top {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 2;
+            font-size: 12px;
+            padding: 6px 8px;
+            border-radius: 6px;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .badge-sale {
+            background: #1f2937;
+        }
+
+        .badge-new {
+            background: #10b981;
+        }
+
+        .fav-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            z-index: 2;
+            cursor: pointer;
+        }
+
+        .card-body {
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1 1 auto;
+        }
+
+        .product-title {
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 16px;
+            color: #1f2937;
+        }
+
+        .product-sub {
+            font-size: 13px;
+            color: #6b6b6b;
+            margin-bottom: 6px;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .price-current {
+            font-weight: 700;
+            font-size: 17px;
+            color: #111827;
+        }
+
+        .price-old {
+            color: #9b9b9b;
+            text-decoration: line-through;
+            font-size: 13px;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: #6b6b6b;
+        }
+
+        .star {
+            color: #ffb400;
+            margin-right: 2px;
+        }
+
+        /* ====== LIST VIEW STYLE ====== */
+        .products-grid.list-view {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .products-grid.list-view .card-product {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 20px;
+            padding: 10px;
+            min-height: 180px;
+        }
+
+        .products-grid.list-view .card-media {
+            width: 220px;
+            height: 150px;
+            flex-shrink: 0;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .products-grid.list-view .card-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 10px 0;
+        }
+
+        .products-grid.list-view .product-title {
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .products-grid.list-view .product-sub {
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+        }
+
+        .products-grid.list-view .price-row {
+            margin-top: 8px;
+        }
+
+        .products-grid.list-view .btn {
+            align-self: flex-end;
+            white-space: nowrap;
+        }
+
+        /* PAGINATION STYLES */
+        .pagination-custom {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .pagination-custom .page-box {
+            width: 40px;
+            height: 40px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f7f3ee;
+            border: 1px solid #e3dcd0;
+            font-weight: 600;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .pagination-custom .page-box:hover {
+            transform: translateY(-2px);
+            transition: transform .12s ease;
+        }
+
+        .pagination-custom .page-box.active {
+            background: #000;
+            color: #fff;
+            border-color: #000;
+        }
+
+        .pagination-custom .page-ellipsis {
+            width: auto;
+            padding: 0 8px;
+            color: #888;
+            font-weight: 600;
+        }
+
+        /* RESPONSIVE ADJUSTMENTS */
+        @media (max-width:480px) {
+            .pagination-custom .page-box {
+                width: 34px;
+                height: 34px;
+                font-size: 14px;
+            }
+        }
+
+        .pagination-wrap {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        /* MOBILE FILTER OVERLAY - FIXED */
+        @media (max-width: 991px) {
+            #filterSidebar {
+                display: block !important;
+                position: fixed;
+                top: 0;
+                left: 0;
+                height: 100%;
+                width: 85%;
+                max-width: 320px;
+                background: #fff;
+                z-index: 1060;
+                padding: 1.5rem;
+                box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+                transform: translateX(-100%);
+                transition: transform 0.3s ease-in-out;
+                overflow-y: auto;
+            }
+
+            #filterSidebar.active {
+                transform: translateX(0);
+            }
+
+            .filter-overlay {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 1050;
+            }
+
+            .filter-overlay.show {
+                display: block;
+            }
+
+            /* Hide filter sidebar by default on mobile */
+            .sidebar-col {
+                display: none;
+            }
+        }
+
+        /* Show filter sidebar on desktop */
+        @media (min-width: 992px) {
+            .sidebar-col {
+                display: block !important;
+            }
+
+            .filter-overlay {
+                display: none !important;
+            }
+        }
+
+        /* LIMITED EDITION SECTION STYLES */
+        .limited-section {
+            padding: 80px 0;
+        }
+
+        .limited-carousel {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .limited-carousel .carousel-inner {
+            min-height: 450px;
+            display: flex;
+            align-items: center;
+        }
+
+        .limited-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .limited-item img {
+            width: 350px;
+            max-width: 100%;
+            border-radius: 10px;
+            object-fit: cover;
+            height: 350px;
+        }
+
+        .limited-info {
+            max-width: 400px;
+        }
+
+        .limited-badge {
+            background: #f3f3f3;
+            color: #333;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .limited-info h2 {
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .limited-info p {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .limited-price {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #000;
+            margin-bottom: 20px;
+        }
+
+        .btn-claim {
+            background: #000;
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .btn-claim:hover {
+            background: #333;
+        }
+
+        /* CAROUSEL CONTROLS */
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            background-image: none;
+            width: 45px;
+            height: 45px;
+            border: 1px solid #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #000;
+        }
+
+        .carousel-control-prev-icon::after {
+            content: "‹";
+        }
+
+        .carousel-control-next-icon::after {
+            content: "›";
+        }
+
+        /* CAROUSEL INDICATORS */
+        .carousel-indicators {
+            position: bottom;
+            margin-top: 40px;
+            padding: 10px 0;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .carousel-indicators [data-bs-target] {
+            background-color: #000;
+            height: 4px;
+            width: 35px;
+            border-radius: 4px;
+            opacity: 0.3;
+            transition: 0.3s;
+            margin: 0 6px;
+        }
+
+        .carousel-indicators .active {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .limited-item {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* NEWSLETTER SECTION STYLES */
+        .newsletter-section {
+            background-color: #111;
+        }
+
+        .email-input {
+            max-width: 400px;
+            border: none;
+            border-radius: 0;
+            height: 50px;
+            padding: 0 15px;
+        }
+
+        .btn-subscribe {
+            background-color: #666;
+            color: #fff;
+            border: none;
+            border-radius: 0;
+            height: 50px;
+            padding: 0 30px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-subscribe:hover {
+            background-color: #444;
+        }
+
+        /* FOOTER STYLES */
+        footer {
+            background: var(--bg-light);
+            padding: 3rem 0 1.5rem;
+        }
+
+        footer h5 {
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        footer a {
+            color: var(--text-muted);
+            font-size: .875rem;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #000;
+        }
+
+        .social-icon {
+            width: 35px;
+            height: 35px;
+            background: #000;
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: .5rem;
+        }
+
+        .social-icon:hover {
+            background: #333;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #dee2e6;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            text-align: center;
+            font-size: .85rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Filter Overlay (ADD THIS ELEMENT) -->
+    <div class="filter-overlay" id="filterOverlay"></div>
+
+    <!-- ========== NAVIGATION SECTION ========== -->
+    <nav class="navbar navbar-expand-lg bg-white border-bottom py-2">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="./index.html">
+                <img src="./logo-cultured-kid (1).png" alt="PureFrame Logo" class="logo-img"> PureFrame
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-label="Toggle navigation">
+                <span class="toggler-icon"></span>
+                <span class="toggler-icon"></span>
+                <span class="toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#">Paintings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Drawings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Sculpture</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Artists</a></li>
+                    <li class="navbar-icons d-flex align-items-center">
+                        <i class="bi bi-search"></i>
+                        <i class="bi bi-cart3"></i>
+                        <i class="bi bi-person"></i>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== HERO CAROUSEL SECTION ========== -->
+    <section id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <div class="hero-slide d-flex align-items-center justify-content-center text-center"
+                    style="background-image:url('https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=1400&q=60');">
+                    <div>
+                        <h2 class="fw-bold mb-3">Limited Summer Sale</h2>
+                        <p class="mb-4">Up to 50% Off Selected Paintings</p>
+                        <a href="#gallerySection" class="btn btn-light px-4">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <div class="hero-slide d-flex align-items-center justify-content-center text-center"
+                    style="background-image:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1400&q=60');">
+                    <div>
+                        <h2 class="fw-bold mb-3">Free Home Delivery</h2>
+                        <p class="mb-4">On all orders above $200 this week only!</p>
+                        <a href="#" class="btn btn-light px-4">Explore</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </section>
+
+    <!-- ========== GALLERY SECTION ========== -->
+    <section id="gallerySection" class="py-5">
+        <div class="container-outer">
+            <div class="row">
+                <div class="col-12">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="#">Home</a></li>
+                            <li class="breadcrumb-item"><a href="#">Categories</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Paintings</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+
+            <div class="row gx-4">
+                <section class="py-5  w-100">
+                    <div class="container">
+                        <div class="row">
+                            <!-- ========== FILTER SIDEBAR ========== -->
+                            <aside class="col-lg-3 sidebar-col" id="filterSidebar">
+                                <div class="filters-panel">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <div class="panel-title">Filters</div>
+                                        <div class="filter-clear" id="clearFilters"
+                                            style="cursor:pointer;color:#a00;font-size:.9rem;">Clear All</div>
+                                    </div>
+
+                                    <!-- Price Filter -->
+                                    <div class="mb-3">
+                                        <div class="small text-muted">Price Range</div>
+                                        <div class="price-range mt-2">
+                                            <input type="range" class="form-range" id="priceRange" min="0" max="2000"
+                                                step="10" value="2000">
+                                        </div>
+                                        <div class="d-flex justify-content-between mt-1">
+                                            <div class="range-values">$0</div>
+                                            <div class="range-values" id="priceMaxLabel">$2000</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Brands Filter -->
+                                    <div class="mb-3">
+                                        <div class="small text-muted mb-2">Brands</div>
+                                        <div class="brand-list">
+                                            <div><input type="checkbox" class="brand-filter" value="Gallery One"
+                                                    id="b1"><label for="b1"> Gallery One</label></div>
+                                            <div><input type="checkbox" class="brand-filter" value="Modern Arts"
+                                                    id="b2"><label for="b2"> Modern Arts</label></div>
+                                            <div><input type="checkbox" class="brand-filter" value="Art House"
+                                                    id="b3"><label for="b3"> Art House</label></div>
+                                            <div><input type="checkbox" class="brand-filter" value="Classic Studio"
+                                                    id="b4"><label for="b4"> Classic Studio</label></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Rating Filter -->
+                                    <div class="mb-3">
+                                        <div class="small text-muted mb-2">Customer Rating</div>
+                                        <div class="rating-list">
+                                            <div><input type="checkbox" class="rating-filter" value="4.5" id="r1"><label
+                                                    for="r1"> <span class="rating-stars">★★★★★</span> 4.5 & up</label>
+                                            </div>
+                                            <div><input type="checkbox" class="rating-filter" value="4" id="r2"><label
+                                                    for="r2"> <span class="rating-stars">★★★★</span> 4 & up</label>
+                                            </div>
+                                            <div><input type="checkbox" class="rating-filter" value="3" id="r3"><label
+                                                    for="r3"> <span class="rating-stars">★★★</span> 3 & up</label></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Availability Filter -->
+                                    <div class="mb-2">
+                                        <div class="small text-muted mb-2">Availability</div>
+                                        <div class="availability-list">
+                                            <div><input type="checkbox" class="availability-filter" value="In Stock"
+                                                    id="a1"><label for="a1"> In Stock</label></div>
+                                            <div><input type="checkbox" class="availability-filter" value="On Sale"
+                                                    id="a2"><label for="a2"> On Sale</label></div>
+                                            <div><input type="checkbox" class="availability-filter" value="New Arrivals"
+                                                    id="a3"><label for="a3"> New Arrivals</label></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </aside>
+
+                            <!-- ========== PRODUCTS SECTION ========== -->
+                            <div class="col-lg-9">
+                                <!-- Mobile Filter Toggle Button -->
+                                <div class="d-flex justify-content-between align-items-center mb-3 d-lg-none">
+                                    <h5 class="mb-0">Paintings <small class="text-muted">(<span
+                                                id="productCount">0</span> products)</small></h5>
+                                    <button class="btn btn-outline-dark btn-sm" id="filterToggle">
+                                        <i class="bi bi-funnel me-1"></i> Filters
+                                    </button>
+                                </div>
+
+                                <div class="top-controls mb-3 d-none d-lg-flex justify-content-between">
+                                    <div>
+                                        <h5 class="mb-0">Paintings <small class="text-muted">(<span
+                                                    id="productCountLg">0</span> products)</small></h5>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <div class="me-2">
+                                            <select id="sortSelect" class="form-select form-select-sm">
+                                                <option value="popularity">Sort by: Popularity</option>
+                                                <option value="price-asc">Price: Low to High</option>
+                                                <option value="price-desc">Price: High to Low</option>
+                                            </select>
+                                        </div>
+                                        <div class="view-toggle btn-group btn-group-sm" role="group" aria-label="View">
+                                            <button type="button" class="btn btn-light active"
+                                                id="gridViewBtn">Grid</button>
+                                            <button type="button" class="btn btn-light" id="listViewBtn">List</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Products Grid -->
+                                <div id="productsGrid" class="products-grid"></div>
+
+                                <!-- Pagination -->
+                                <div class="pagination-wrap">
+                                    <div id="pagination" class="pagination-custom" aria-label="Pagination"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== LIMITED EDITION CAROUSEL SECTION ========== -->
+    <section class="limited-section">
+        <div id="limitedCarousel" class="carousel slide limited-carousel" data-bs-ride="carousel"
+            data-bs-interval="4000">
+            <!-- Indicators -->
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#limitedCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#limitedCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#limitedCarousel" data-bs-slide-to="2"></button>
+            </div>
+
+            <!-- Slides -->
+            <div class="carousel-inner">
+                <!-- Slide 1 -->
+                <div class="carousel-item active">
+                    <div class="limited-item">
+                        <img src="https://images.unsplash.com/photo-1634986666676-ec8fd927c23d?w=800" alt="Digital Art">
+                        <div class="limited-info">
+                            <p class="limited-badge">LIMITED EDITION</p>
+                            <h2>Digital Art</h2>
+                            <p>Limited to 50 pieces worldwide. Experience unmatched performance and modern style.</p>
+                            <p class="limited-price">₹599 <span class="text-muted">USD</span></p>
+                            <button class="btn btn-claim">CLAIM YOURS</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="carousel-item">
+                    <div class="limited-item">
+                        <img src="https://images.unsplash.com/photo-1452457005517-a0dd81caca2a?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mjd8fHdhbGwlMjBhcnR8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=600"
+                            alt="Abstract Canvas">
+                        <div class="limited-info">
+                            <p class="limited-badge">LIMITED EDITION</p>
+                            <h2>Abstract Canvas</h2>
+                            <p>A vibrant expression of creativity with only 40 hand-painted pieces available worldwide.
+                            </p>
+                            <p class="limited-price">₹799 <span class="text-muted">USD</span></p>
+                            <button class="btn btn-claim">CLAIM YOURS</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="carousel-item">
+                    <div class="limited-item">
+                        <img src="https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?w=800"
+                            alt="Modern Sculpture">
+                        <div class="limited-info">
+                            <p class="limited-badge">LIMITED EDITION</p>
+                            <h2>Modern Sculpture</h2>
+                            <p>Elegant handcrafted sculptures, designed for collectors who appreciate timeless design.
+                            </p>
+                            <p class="limited-price">₹999 <span class="text-muted">USD</span></p>
+                            <button class="btn btn-claim">CLAIM YOURS</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#limitedCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#limitedCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ========== NEWSLETTER SECTION ========== -->
+    <section class="newsletter-section py-5 text-center text-white">
+        <div class="container">
+            <h2 class="mb-3">Stay Updated</h2>
+            <p class="mb-4">Subscribe to our newsletter and be the first to know about new arrivals, exclusive
+                collections, and special offers</p>
+            <form class="d-flex justify-content-center align-items-center"
+                onsubmit="event.preventDefault(); alert('Thanks — subscription saved (demo)');">
+                <input type="email" class="form-control email-input" placeholder="Enter your email address" />
+                <button type="submit" class="btn btn-subscribe ms-3">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER SECTION ========== -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <a href="./index.html">
+                        <h5 class="font-serif">PureFrame</h5>
+                    </a>
+                    <p class="small text-muted">Celebrating creativity and connecting collectors with exceptional
+                        artists worldwide.</p>
+                    <div>
+                        <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Shop</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="./page2.html">Paintings</a></li>
+                        <li><a href="#">Sculptures</a></li>
+                        <li><a href="#">Photography</a></li>
+                        <li><a href="#">Digital Art</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Support</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Track Order</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Company</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Legal</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2024 PureFrame. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== EXTERNAL SCRIPTS ========== -->
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- ========== CUSTOM JAVASCRIPT ========== -->
+    <script>
+        (function () {
+            // PRODUCT DATA GENERATION
+            const baseBrands = ["Gallery One", "Modern Arts", "Art House", "Classic Studio"];
+            const products = Array.from({ length: 100 }, (_, i) => {
+                const id = i + 1;
+                const price = Math.floor(Math.random() * 1200) + 50;
+                const oldPrice = Math.random() > 0.7 ? price + Math.floor(Math.random() * 300) + 20 : null;
+                // Generate random rating between 2.0 and 5.0
+                const rating = +(Math.random() * 3 + 2).toFixed(1);
+                const brand = baseBrands[i % baseBrands.length];
+                const badges = [];
+                if (oldPrice) badges.push('Sale');
+                if (Math.random() > 0.85) badges.push('New');
+                const inStock = Math.random() > 0.08;
+
+                // Use Picsum Photos - ALWAYS WORKS
+                const img = `https://picsum.photos/600/600?random=${id}`;
+
+                // 100 Unique Painting Names
+                const paintingNames = [
+                    "Sunset Serenity", "Ocean Dreams", "Mountain Majesty", "Urban Rhythm", "Desert Bloom",
+                    "Forest Whispers", "Celestial Dance", "Golden Hour", "Abstract Emotions", "Color Symphony",
+                    "Silent Echoes", "Timeless Beauty", "Harmony in Blue", "Vibrant Soul", "Peaceful Moments",
+                    "Creative Flow", "Nature's Palette", "Urban Landscape", "Dreamscape", "Emotional Waves",
+                    "Serene Waters", "Mystic Forest", "City Lights", "Rural Charm", "Abstract Thoughts",
+                    "Colorful Chaos", "Tranquil Dawn", "Evening Glow", "Mountain Stream", "Coastal Breeze",
+                    "Desert Mirage", "Winter Magic", "Spring Awakening", "Summer Bliss", "Autumn Gold",
+                    "Twilight Dreams", "Ocean Depths", "Sky High", "Earth Tones", "Fire Spirit",
+                    "Water Reflections", "Air Currents", "Elemental Balance", "Cosmic Journey", "Starry Night",
+                    "Morning Mist", "Rainbow Bridge", "Golden Fields", "Urban Poetry", "Rural Symphony",
+                    "Abstract Harmony", "Color Fusion", "Eternal Flame", "Sacred Geometry", "Digital Dreams",
+                    "Metropolis", "Countryside", "Seaside", "Mountain Peak", "Valley View",
+                    "Sunrise", "Sunset", "Midnight", "Dawn", "Dusk",
+                    "Northern Lights", "Southern Cross", "Galaxy", "Nebula", "Constellation",
+                    "Rainforest", "Savannah", "Tundra", "Wetlands", "Highlands",
+                    "Metropolitan", "Suburban", "Industrial", "Agricultural", "Coastal",
+                    "Expression", "Impression", "Cubism", "Surrealism", "Realism",
+                    "Minimalism", "Maximalism", "Contemporary", "Traditional", "Avant-garde",
+                    "Geometric", "Organic", "Fluid", "Structured", "Chaotic",
+                    "Monochromatic", "Polychromatic", "Pastel", "Vibrant", "Muted",
+                    "Textured", "Smooth", "Layered", "Transparent", "Opaque",
+                    "Dynamic", "Static", "Rhythmic", "Melodic", "Harmonic",
+                    "Spiritual", "Emotional", "Intellectual", "Physical", "Metaphysical"
+                ];
+
+                // 100 Unique Artist Names
+                const artistNames = [
+                    "Emma Richardson", "James Chen", "Sophia Martinez", "Michael O'Connell", "Isabella Thompson",
+                    "Alexander Kim", "Olivia Rodriguez", "William Park", "Charlotte Davis", "Benjamin Lee",
+                    "Amelia Wilson", "Daniel Brown", "Mia Garcia", "Lucas Johnson", "Harper Smith",
+                    "Henry Miller", "Evelyn Taylor", "Samuel White", "Abigail Clark", "Jackson Moore",
+                    "Ella Anderson", "David Harris", "Scarlett Martin", "Joseph Walker", "Grace Robinson",
+                    "Christopher Lewis", "Chloe King", "Matthew Scott", "Lily Green", "Andrew Hall",
+                    "Zoe Adams", "Ryan Nelson", "Hannah Carter", "Joshua Mitchell", "Victoria Perez",
+                    "Kevin Roberts", "Penelope Turner", "Nathan Phillips", "Layla Campbell", "Anthony Evans",
+                    "Ava Parker", "John Stewart", "Sofia Gonzalez", "Thomas Wright", "Madison Hall",
+                    "Charles Baker", "Avery Young", "Christopher King", "Samantha Hill", "Andrew Scott",
+                    "Elizabeth Adams", "Mark Turner", "Grace Mitchell", "Peter White", "Riley Cooper",
+                    "Steven Parker", "Nora Foster", "Patrick Murphy", "Hazel Reed", "Justin Cook",
+                    "Lillian Bailey", "Brian Bell", "Stella Cox", "Kenneth Howard", "Clara Ward",
+                    "Paul Brooks", "Ellie Watson", "Scott Kelly", "Violet Bennett", "Dylan Wood",
+                    "Naomi Ross", "Frank Barnes", "Piper Hayes", "Raymond Morgan", "Maya Coleman",
+                    "Walter Hughes", "Aurora Patterson", "Lawrence James", "Willow Simmons", "Ethan Foster",
+                    "Ivy Butler", "Dennis Russell", "Ruby Price", "Gerald Sanders", "Luna Bryant",
+                    "Roger Flores", "Nova Alexander", "Philip Gibson", "Athena Murray", "Caleb Ford",
+                    "Eliza Graham", "Bruce Wallace", "Jade West", "Vincent Cole", "Iris Tucker",
+                    "Wayne Porter", "Maya Shaw", "Bobby Mason", "Lydia Hunt", "Louis Dixon"
+                ];
+
+                return {
+                    id,
+                    title: paintingNames[i],
+                    artist: artistNames[i],
+                    price,
+                    oldPrice,
+                    rating,
+                    brand,
+                    badges,
+                    inStock,
+                    availability: inStock ? (badges.includes('New') ? 'New Arrivals' : (oldPrice ? 'On Sale' : 'In Stock')) : 'Out of Stock',
+                    img: img
+                };
+            });
+
+
+            // STATE MANAGEMENT
+            let currentPage = 1;
+            const productsPerPage = 12;
+
+            // DOM ELEMENTS
+            const grid = document.getElementById('productsGrid');
+            const paginationEl = document.getElementById('pagination');
+            const priceRange = document.getElementById('priceRange');
+            const priceMaxLabel = document.getElementById('priceMaxLabel');
+            const sortSelect = document.getElementById('sortSelect');
+            const brandFilters = document.querySelectorAll('.brand-filter');
+            const ratingFilters = document.querySelectorAll('.rating-filter');
+            const availabilityFilters = document.querySelectorAll('.availability-filter');
+            const clearFilters = document.getElementById('clearFilters');
+            const productCount = document.getElementById('productCount');
+            const productCountLg = document.getElementById('productCountLg');
+
+            // MOBILE FILTER ELEMENTS
+            const filterToggle = document.getElementById('filterToggle');
+            const filterSidebar = document.getElementById('filterSidebar');
+            const filterOverlay = document.getElementById('filterOverlay');
+
+            // HELPER FUNCTIONS
+            function formatPrice(v) { return '$' + Number(v).toLocaleString(); }
+
+            function renderStars(r) {
+                const full = Math.floor(r);
+                const hasHalf = r % 1 >= 0.5;
+                let html = '';
+                for (let i = 0; i < 5; i++) {
+                    if (i < full) {
+                        html += `<span class="star">★</span>`;
+                    } else if (i === full && hasHalf) {
+                        html += `<span class="star">★</span>`;
+                    } else {
+                        html += `<span class="star" style="opacity:.25">★</span>`;
+                    }
+                }
+                return html;
+            }
+
+            function makeCard(p) {
+                const div = document.createElement('div');
+                div.className = 'card-product';
+                div.innerHTML = `
+        <div class="card-media">
+          ${(p.badges || []).map(b => `<div class="badge-top ${b.toLowerCase().includes('sale') ? 'badge-sale' : 'badge-new'}">${b}</div>`).join('')}
+          <div class="fav-btn" title="Add to favorites" aria-label="Favorite">♥</div>
+          <img src="${p.img}" alt="${p.title}">
+          ${p.inStock ? '' : `<div class="out-of-stock" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.56);color:#fff;font-weight:700;font-size:18px;">Out of Stock</div>`}
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="product-title">${escapeHtml(p.title)}</div>
+            <div class="product-sub">${escapeHtml(p.artist)}</div>
+          </div>
+          <div class="rating">${renderStars(p.rating)} <span style="margin-left:8px;color:#6b6b6b;font-size:13px;">${p.rating.toFixed(1)}</span></div>
+          <div class="price-row">
+            <div class="price-current">${formatPrice(p.price)}</div>
+            <div class="price-old">${p.oldPrice ? formatPrice(p.oldPrice) : ''}</div>
+            <div class="ms-auto"><button class="btn btn-dark btn-sm"${p.inStock ? '' : ' disabled'}>Add to Cart</button></div>
+          </div>
+        </div>
+      `;
+                return div;
+            }
+
+            function escapeHtml(s) {
+                return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
+            }
+
+            // FILTERING AND SORTING FUNCTIONS
+            function getFilters() {
+                const maxPrice = Number(priceRange.value);
+                const brands = Array.from(brandFilters).filter(b => b.checked).map(b => b.value);
+                const ratings = Array.from(ratingFilters).filter(r => r.checked).map(r => parseFloat(r.value));
+                const availability = Array.from(availabilityFilters).filter(a => a.checked).map(a => a.value);
+                return { maxPrice, brands, ratings, availability };
+            }
+
+            function applyFiltersAndSort(list) {
+                const f = getFilters();
+                let filtered = list.filter(p => p.price <= f.maxPrice);
+                if (f.brands.length) filtered = filtered.filter(p => f.brands.includes(p.brand));
+                if (f.ratings.length) {
+                    const minReq = Math.min(...f.ratings);
+                    filtered = filtered.filter(p => p.rating >= minReq);
+                }
+                if (f.availability.length) filtered = filtered.filter(p => f.availability.includes(p.availability));
+                const sort = sortSelect.value;
+                if (sort === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+                if (sort === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+                return filtered;
+            }
+
+            // RENDERING FUNCTIONS
+            function renderProducts(list) {
+                grid.innerHTML = '';
+                const start = (currentPage - 1) * productsPerPage;
+                const end = start + productsPerPage;
+                const visible = list.slice(start, end);
+
+                // use fragment to reduce reflow
+                const frag = document.createDocumentFragment();
+                visible.forEach(p => frag.appendChild(makeCard(p)));
+                grid.appendChild(frag);
+
+                // update counts
+                if (productCount) productCount.textContent = list.length;
+                if (productCountLg) productCountLg.textContent = list.length;
+            }
+
+            // PAGINATION FUNCTIONS
+            function buildPagination(listLength) {
+                paginationEl.innerHTML = '';
+                const totalPages = Math.max(1, Math.ceil(listLength / productsPerPage));
+                // ensure currentPage valid
+                if (currentPage > totalPages) currentPage = totalPages;
+
+                // helper to create a single box
+                function makeBox(label, page, active = false, disabled = false) {
+                    const el = document.createElement('div');
+                    el.className = 'page-box' + (active ? ' active' : '');
+                    if (disabled) el.style.opacity = '.45';
+                    el.textContent = label;
+                    if (!disabled && !active) el.style.cursor = 'pointer';
+                    el.addEventListener('click', (e) => {
+                        if (disabled || active) return;
+                        currentPage = page;
+                        updateGallery();
+                    });
+                    return el;
+                }
+
+                // Prev
+                const prevDisabled = currentPage === 1;
+                const prevBox = makeBox('‹', currentPage - 1, false, prevDisabled);
+                paginationEl.appendChild(prevBox);
+
+                // show a short window of pages, with ellipses
+                const pages = [];
+                const push = p => { if (!pages.includes(p)) pages.push(p); };
+
+                // always include 1..2
+                push(1);
+                push(2);
+                // around current
+                push(currentPage - 1);
+                push(currentPage);
+                push(currentPage + 1);
+                // include last two
+                push(totalPages - 1);
+                push(totalPages);
+
+                // filter valid
+                const pageList = pages.filter(p => p >= 1 && p <= totalPages).sort((a, b) => a - b);
+
+                // render with ellipses where gaps >1
+                let last = 0;
+                pageList.forEach(p => {
+                    if (last && p - last > 1) {
+                        const ell = document.createElement('div');
+                        ell.className = 'page-ellipsis';
+                        ell.textContent = '...';
+                        paginationEl.appendChild(ell);
+                    }
+                    // create page box
+                    const box = makeBox(p, p, p === currentPage, false);
+                    paginationEl.appendChild(box);
+                    last = p;
+                });
+
+                // Next
+                const nextDisabled = currentPage === totalPages;
+                const nextBox = makeBox('›', currentPage + 1, false, nextDisabled);
+                paginationEl.appendChild(nextBox);
+            }
+
+            // MAIN UPDATE FUNCTION
+            function updateGallery() {
+                const filtered = applyFiltersAndSort(products);
+                // if current page out of range after filtering, reset to 1
+                const totalPages = Math.max(1, Math.ceil(filtered.length / productsPerPage));
+                if (currentPage > totalPages) currentPage = 1;
+                renderProducts(filtered);
+                buildPagination(filtered.length);
+                // scroll to top of grid a little for UX
+                const top = grid.getBoundingClientRect ? (window.scrollY + grid.getBoundingClientRect().top - 100) : 0;
+                window.scrollTo({ top, behavior: 'smooth' });
+            }
+
+            // MOBILE FILTER TOGGLE FUNCTION
+            function setupMobileFilters() {
+                if (filterToggle && filterSidebar && filterOverlay) {
+                    filterToggle.addEventListener('click', () => {
+                        filterSidebar.classList.add('active');
+                        filterOverlay.classList.add('show');
+                    });
+
+                    filterOverlay.addEventListener('click', () => {
+                        filterSidebar.classList.remove('active');
+                        filterOverlay.classList.remove('show');
+                    });
+                }
+            }
+
+            // EVENT LISTENERS SETUP
+            // price range change
+            priceRange.addEventListener('input', () => {
+                priceMaxLabel.textContent = `$${priceRange.value}`;
+                currentPage = 1;
+                updateGallery();
+            });
+
+            // any filter checkbox change
+            [...brandFilters, ...ratingFilters, ...availabilityFilters].forEach(cb => {
+                cb.addEventListener('change', () => { currentPage = 1; updateGallery(); });
+            });
+
+            // sort change
+            sortSelect.addEventListener('change', () => { currentPage = 1; updateGallery(); });
+
+            // clear filters
+            clearFilters.addEventListener('click', () => {
+                [...brandFilters, ...ratingFilters, ...availabilityFilters].forEach(cb => cb.checked = false);
+                priceRange.value = priceRange.max || 2000;
+                priceMaxLabel.textContent = `$${priceRange.value}`;
+                sortSelect.value = 'popularity';
+                currentPage = 1;
+                updateGallery();
+            });
+
+            // grid/list view toggle
+            const gridViewBtn = document.getElementById('gridViewBtn');
+            const listViewBtn = document.getElementById('listViewBtn');
+
+            if (gridViewBtn && listViewBtn) {
+                gridViewBtn.addEventListener('click', () => {
+                    gridViewBtn.classList.add('active');
+                    listViewBtn.classList.remove('active');
+                    grid.classList.remove('list-view');
+                });
+
+                listViewBtn.addEventListener('click', () => {
+                    listViewBtn.classList.add('active');
+                    gridViewBtn.classList.remove('active');
+                    grid.classList.add('list-view');
+                });
+            }
+
+            // INITIALIZATION
+            // initialize labels & load
+            priceRange.max = 2000;
+            priceRange.value = 2000;
+            priceMaxLabel.textContent = `$${priceRange.value}`;
+
+            // setup mobile filters
+            setupMobileFilters();
+
+            // initial render
+            updateGallery();
+
+        })();
+
+        // Navbar toggler animation
+        const toggler = document.querySelector('.navbar-toggler');
+        if (toggler) {
+            toggler.addEventListener('click', () => {
+                toggler.classList.toggle('active');
+            });
+        }
+    </script>
+</body>
+
+</html>

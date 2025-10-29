@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PureFrame — Create Account</title>
+
+    <!-- FAVICON FOR ALL DEVICES -->
+    <link rel="icon" type="image/png" sizes="32x32" href="./logo-cultured-kid (1).png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./logo-cultured-kid (1).png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./logo-cultured-kid (1).png">
+    <link rel="shortcut icon" href="./logo-cultured-kid (1).png">
+
+    <!-- Font Awesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        :root {
+            --bg: #fafafa;
+            --card: #fff;
+            --muted: #777;
+            --accent: #111;
+            --input: #efefef;
+            --green: #24b047;
+            --soft-border: #e6e6e6;
+            --max-width: 900px;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background: var(--bg);
+            color: #111;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* --- navbar --- */
+        /* --- navbar --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 40px;
+            background: #fff;
+            border-bottom: 1px solid var(--soft-border);
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+        }
+
+        .brand img {
+            width: 38px;
+            height: auto;
+            border-radius: 6px;
+        }
+
+        .nav-right {
+            color: var(--muted);
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        /* Keep navbar layout on mobile screens */
+        @media (max-width: 700px) {
+            .navbar {
+                flex-wrap: nowrap;
+                padding: 14px 18px;
+            }
+
+            .brand {
+                flex: 1;
+            }
+
+            .nav-right {
+                flex-shrink: 0;
+                text-align: right;
+            }
+        }
+
+
+        /* --- container + card --- */
+        .wrap {
+            display: flex;
+            justify-content: center;
+            padding: 36px 18px 80px
+        }
+
+        .card {
+            width: 100%;
+            max-width: var(--max-width);
+            background: var(--card);
+            border-radius: 10px;
+            box-shadow: 0 8px 30px rgba(20, 20, 20, 0.06);
+            padding: 34px 44px;
+        }
+
+        @media (max-width:700px) {
+            .card {
+                padding: 22px
+            }
+
+            .navbar {
+                padding: 14px 18px
+            }
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 22px;
+            text-align: center;
+            font-weight: 700
+        }
+
+        .subtitle {
+            font-size: 14px;
+            text-align: center;
+            color: var(--muted);
+            margin-top: 6px;
+            margin-bottom: 22px
+        }
+
+        /* --- steps indicator --- */
+        .steps-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px
+        }
+
+        .steps {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            width: 100%;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #f3f3f3;
+            color: var(--muted);
+            font-weight: 700;
+            transition: all .25s ease;
+            flex-shrink: 0;
+        }
+
+        .step.active .circle {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .step.active {
+            color: var(--accent);
+        }
+
+        .progress-line {
+            position: relative;
+            width: 130px;
+            height: 3px;
+            background: var(--soft-border);
+            border-radius: 2px;
+        }
+
+        .progress-fill {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 0;
+            background: var(--accent);
+            border-radius: 2px;
+            transition: width .35s ease;
+        }
+
+        /* --- social buttons --- */
+        .social-row {
+            display: flex;
+            gap: 14px;
+            margin: 12px 0 20px
+        }
+
+        .social {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--soft-border);
+            background: #fff;
+            cursor: pointer;
+            font-weight: 600;
+            justify-content: center;
+        }
+
+        .social img {
+            width: 18px;
+            height: 18px;
+            display: block
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--muted);
+            font-size: 13px;
+            margin: 8px 0 18px;
+        }
+
+        .divider:before,
+        .divider:after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--soft-border)
+        }
+
+        /* --- form layout --- */
+        form {
+            display: block
+        }
+
+        .row {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap
+        }
+
+        .col {
+            flex: 1;
+            min-width: 0
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 6px;
+            color: #333;
+            font-weight: 600;
+            text-align: left
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--soft-border);
+            border-radius: 8px;
+            font-size: 14px;
+            background: #fbfbfb;
+            outline: none;
+            box-shadow: none;
+            transition: border .15s ease, background .15s ease;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--accent);
+            background: #fff
+        }
+
+        .field {
+            margin-bottom: 12px
+        }
+
+        .small {
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        /* password wrapper & eye */
+        .password-wrap {
+            position: relative
+        }
+
+        .toggle-eye {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36px;
+            height: 40px;
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            background: transparent;
+            border: none;
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .password-wrap input {
+            padding-right: 54px
+        }
+
+        /* inline phone */
+        .inline {
+            display: flex;
+            gap: 10px;
+            align-items: stretch;
+            flex-wrap: wrap;
+        }
+
+        .inline .prefix {
+            width: 80px;
+            flex-shrink: 0
+        }
+
+        .btn {
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--soft-border);
+            background: #fff;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn.primary {
+            background: #4b4b4b;
+            color: #fff;
+            border-color: transparent;
+        }
+
+        .btn.ghost {
+            background: #fff;
+            color: var(--muted)
+        }
+
+        .prefs {
+            border: 1px solid var(--soft-border);
+            padding: 14px;
+            border-radius: 8px;
+            margin-top: 12px;
+            background: #fff
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px
+        }
+
+        .tag {
+            padding: 6px 8px;
+            border-radius: 12px;
+            border: 1px solid #e8e8e8;
+            background: #fafafa;
+            font-size: 13px;
+            cursor: pointer;
+            color: var(--muted)
+        }
+
+        .tag.active {
+            background: #f0fff4;
+            border-color: #c9f0d6;
+            color: #0b8a3a
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        .checkbox-row input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #111;
+            cursor: pointer;
+        }
+
+        .prefs {
+            border: 2px solid #007aff20;
+            padding: 16px;
+            border-radius: 10px;
+            background: #fff;
+            box-shadow: 0 0 0 1px #e4e4e4;
+        }
+
+        .agree {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid #e6e6e6;
+            border-radius: 8px;
+            background: #f9f9f9;
+            padding: 14px 12px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .agree input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #111;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .agree:hover {
+            background: #f3f3f3;
+            border-color: #ccc;
+        }
+
+
+        .btn-submit {
+            margin-top: 18px;
+            width: 100%;
+            padding: 13px;
+            border-radius: 8px;
+            border: none;
+            background: #6b6765;
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .btn-submit:hover {
+            background: #4f4c4b
+        }
+
+        @media (max-width:880px) {
+            .row {
+                flex-direction: column
+            }
+
+            .steps {
+                gap: 10px
+            }
+
+            .progress-line {
+                width: 100px
+            }
+        }
+
+        @media (max-width:480px) {
+            .card {
+                padding: 18px
+            }
+
+            .progress-line {
+                width: 70px
+            }
+
+            h1 {
+                font-size: 20px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAV -->
+    <header class="navbar">
+        <div class="brand">
+            <img src="logo-cultured-kid (1).png" alt="PureFrame Logo">
+            <span>PureFrame</span>
+        </div>
+        <div class="nav-right">Already have an account?<a href="./login.html"> Sign In</a></div>
+    </header>
+
+    <!-- MAIN CARD -->
+    <main class="wrap" role="main">
+        <section class="card">
+            <h1>Create Account</h1>
+            <div class="subtitle">Join PureFrame and discover amazing artworks</div>
+
+            <!-- Step Indicator -->
+            <div class="steps-wrap">
+                <div class="steps">
+                    <div class="step step-1 active">
+                        <div class="circle">1</div>
+                        <div>Account</div>
+                    </div>
+                    <div class="progress-line">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="step step-2">
+                        <div class="circle">2</div>
+                        <div>Address</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 1: ACCOUNT -->
+            <form id="form-step-1" autocomplete="off">
+                <div class="social-row">
+                    <button type="button" class="social" id="btn-google">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg"
+                            alt="Google"> Continue with Google
+                    </button>
+                    <button type="button" class="social" id="btn-fb">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_(2019).png" alt="F">
+                        Facebook
+                    </button>
+                </div>
+
+                <div class="divider"><span>or</span></div>
+
+                <div class="row">
+                    <div class="col field">
+                        <label for="first">First Name *</label>
+                        <input id="first" name="first" type="text" placeholder="John" required>
+                    </div>
+                    <div class="col field">
+                        <label for="last">Last Name *</label>
+                        <input id="last" name="last" type="text" placeholder="Doe" required>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="email">Email *</label>
+                    <input id="email" name="email" type="email" placeholder="john@example.com" required>
+                </div>
+
+                <div class="field inline">
+                    <div class="prefix">
+                        <label for="countryCode">Code</label>
+                        <select id="countryCode" style="height:44px;">
+                            <option value="+91">+91</option>
+                            <option value="+1">+1</option>
+                            <option value="+44">+44</option>
+                        </select>
+                    </div>
+                    <div style="flex:1">
+                        <label for="phone">Mobile Number *</label>
+                        <input id="phone" name="phone" type="tel" placeholder="9876543210" required>
+                    </div>
+                    <div style="width:110px;align-self:flex-end">
+                        <button type="button" class="btn" id="verifyBtn">Verify</button>
+                    </div>
+                </div>
+
+                <div class="field password-wrap">
+                    <label for="password">Password *</label>
+                    <input id="password" name="password" type="password" placeholder="Create password" required
+                        aria-describedby="pwHelp">
+                    <button type="button" class="toggle-eye" title="Show / Hide password"><i class="fa-regular fa-eye"
+                            aria-hidden="true"></i></button>
+                    <div id="pwHelp" class="help">8+ chars, 1 number, 1 capital letter</div>
+
+                    <div style="height:6px;border-radius:3px;background:#eee;margin-top:10px;overflow:hidden">
+                        <div id="pwStrength"
+                            style="width:0;height:100%;background:var(--green);transition:width .18s ease"></div>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="confirm">Confirm Password *</label>
+                    <div style="position:relative">
+                        <input id="confirm" name="confirm" type="password" placeholder="Confirm password" required
+                            style="padding-right:54px">
+                        <button type="button" class="toggle-eye" data-for="confirm" title="Show / Hide"><i
+                                class="fa-regular fa-eye"></i></button>
+                    </div>
+                    <div id="matchMsg" class="danger" style="display:none">Passwords do not match</div>
+                </div>
+
+                <div style="display:flex;justify-content:flex-end;gap:12px;margin-top:10px">
+                    <button type="button" class="btn" id="skipBtn">Back</button>
+                    <button type="button" class="btn primary" id="toStep2">Continue to Address</button>
+                </div>
+            </form>
+
+
+            <!-- STEP 2: ADDRESS -->
+            <form id="form-step-2" style="display:none;margin-top:18px">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                    <h3 style="margin:0;font-size:16px">Shipping Address & Preferences</h3>
+                    <button type="button" class="btn" id="backStep1">← Back</button>
+                </div>
+
+                <div class="row">
+                    <div class="col field">
+                        <label for="addrType">Address Type *</label>
+                        <select id="addrType">
+                            <option>Home</option>
+                            <option>Office</option>
+                        </select>
+                    </div>
+                    <div class="col field">
+                        <label for="pincode">Pincode / ZIP *</label>
+                        <input id="pincode" type="text" placeholder="400001">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="line1">Address Line 1 *</label>
+                    <input id="line1" type="text" placeholder="House number, building name" required>
+                </div>
+
+                <div class="field">
+                    <label for="line2">Address Line 2</label>
+                    <input id="line2" type="text" placeholder="Street, area, landmark (optional)">
+                </div>
+
+                <div class="row">
+                    <div class="col field">
+                        <label for="country">Country *</label>
+                        <select id="country">
+                            <option>India</option>
+                            <option>USA</option>
+                            <option>UK</option>
+                        </select>
+                    </div>
+                    <div class="col field">
+                        <label for="state">State / Province *</label>
+                        <select id="state">
+                            <option>Select state</option>
+                            <option>TamilNadu</option>
+                            <option>Delhi</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col field">
+                        <label for="city">City *</label>
+                        <input id="city" type="text" placeholder="Enter city">
+                    </div>
+                    <div class="col field">
+                        <label for="landmark">Landmark</label>
+                        <input id="landmark" type="text" placeholder="Nearby location">
+                    </div>
+                </div>
+
+                <div class="checkbox-row">
+                    <label><input id="saveDefault" type="checkbox"> Save as default shipping address</label>
+                </div>
+
+                <div class="prefs">
+                    <strong>Shopping Preferences</strong>
+                    <div style="margin-top:10px">
+                        <label class="small">Preferred Language</label>
+                        <select>
+                            <option>English</option>
+                            <option>Hindi</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="margin-top:12px">
+                    <label class="agree"><input type="checkbox" id="agreeTerms"> I agree to the Terms & Conditions and
+                        Privacy Policy</label>
+                </div>
+
+                <a href="./index.html"><button type="button" class="btn-submit" id="createAccountBtn">Create Account &
+                        Continue</button></a>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        // elements
+        const step1Form = document.getElementById('form-step-1');
+        const step2Form = document.getElementById('form-step-2');
+        const toStep2Btn = document.getElementById('toStep2');
+        const backStep1Btn = document.getElementById('backStep1');
+        const progressFill = document.getElementById('progressFill');
+        const step1Badge = document.querySelector('.step-1');
+        const step2Badge = document.querySelector('.step-2');
+        const pw = document.getElementById('password');
+        const confirm = document.getElementById('confirm');
+        const pwStrengthEl = document.getElementById('pwStrength');
+        const matchMsg = document.getElementById('matchMsg');
+
+        // show / hide password toggles (works for multiple toggle-eye buttons)
+        document.querySelectorAll('.toggle-eye').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // for confirm input, some buttons have data-for attribute
+                const targetId = btn.getAttribute('data-for') || btn.parentElement.querySelector('input').id;
+                const input = document.getElementById(targetId);
+                const icon = btn.querySelector('i');
+                if (!input) return;
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.classList.remove('fa-eye'); icon.classList.add('fa-eye-slash');
+                } else {
+                    input.type = 'password';
+                    icon.classList.remove('fa-eye-slash'); icon.classList.add('fa-eye');
+                }
+                // keep layout stable: no resizing because input padding-right reserved
+            });
+        });
+
+        // password strength simple meter
+        function calcStrength(s) {
+            let score = 0;
+            if (s.length >= 8) score += 1;
+            if (/[A-Z]/.test(s)) score += 1;
+            if (/[0-9]/.test(s)) score += 1;
+            if (/[^A-Za-z0-9]/.test(s)) score += 1;
+            return score;
+        }
+        if (pw) {
+            pw.addEventListener('input', e => {
+                const s = e.target.value;
+                const sc = calcStrength(s);
+                const pct = Math.min(100, sc * 25);
+                pwStrengthEl.style.width = pct + '%';
+                if (pct < 25) pwStrengthEl.style.background = '#e35757';
+                else if (pct < 50) pwStrengthEl.style.background = '#f1c40f';
+                else pwStrengthEl.style.background = 'var(--green)';
+            });
+        }
+
+        // confirm password match check
+        function checkMatch() {
+            if (!confirm) return;
+            if (confirm.value && pw.value !== confirm.value) {
+                matchMsg.style.display = 'block';
+            } else {
+                matchMsg.style.display = 'none';
+            }
+        }
+        confirm && confirm.addEventListener('input', checkMatch);
+        pw && pw.addEventListener('input', checkMatch);
+
+        // Step change -> animate progress fill and classes
+        function goToStep2() {
+            // validate required fields minimal
+            const first = document.getElementById('first').value.trim();
+            const last = document.getElementById('last').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = pw ? pw.value : '';
+            const conf = confirm ? confirm.value : '';
+            if (!first || !last || !email || !password || !conf) {
+                alert('Please fill required fields in Account section (including confirm password).');
+                return;
+            }
+            if (password !== conf) {
+                alert('Passwords do not match');
+                return;
+            }
+
+            // switch UI
+            step1Form.style.display = 'none';
+            step2Form.style.display = 'block';
+            step1Badge.classList.remove('active');
+            step2Badge.classList.add('active');
+            progressFill.style.width = '100%';
+            // focus first input of step2
+            setTimeout(() => document.getElementById('line1').focus(), 220);
+            window.scrollTo({ top: document.querySelector('.card').offsetTop - 20, behavior: 'smooth' });
+        }
+
+        function backToStep1() {
+            step2Form.style.display = 'none';
+            step1Form.style.display = 'block';
+            step2Badge.classList.remove('active');
+            step1Badge.classList.add('active');
+            progressFill.style.width = '0%';
+            window.scrollTo({ top: document.querySelector('.card').offsetTop - 20, behavior: 'smooth' });
+        }
+
+        toStep2Btn.addEventListener('click', goToStep2);
+        backStep1Btn.addEventListener('click', backToStep1);
+
+        // create account -> simple demo validation
+        document.getElementById('createAccountBtn').addEventListener('click', () => {
+            // minimal checks
+            const required = ['line1', 'pincode', 'country', 'state', 'city'];
+            for (const id of required) {
+                const el = document.getElementById(id);
+                if (el && !el.value.trim()) {
+                    el.focus();
+                    alert('Please fill required address fields.');
+                    return;
+                }
+            }
+            if (!document.getElementById('agreeTerms').checked) {
+                alert('Please agree to the Terms & Conditions and Privacy Policy.');
+                return;
+            }
+            alert('Account created (demo). Redirecting...');
+            // demo redirect
+            setTimeout(() => window.location.href = '#', 700);
+        });
+
+        // social buttons demo
+        document.getElementById('btn-google').addEventListener('click', () => alert('Google login (demo)'));
+        document.getElementById('btn-fb').addEventListener('click', () => alert('Facebook login (demo)'));
+        document.getElementById('verifyBtn').addEventListener('click', () => alert('Phone verification (demo)'));
+
+        // interest tags toggle
+        document.querySelectorAll('#interestTags .tag').forEach(t => {
+            t.addEventListener('click', () => t.classList.toggle('active'));
+        });
+
+        // skip/back small demo handlers
+        document.getElementById('skipBtn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    </script>
+</body>
+
+</html>
